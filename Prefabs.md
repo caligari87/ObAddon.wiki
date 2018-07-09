@@ -31,6 +31,17 @@ If you are making edge or seed prefabs, the south-west bounding box corner of yo
 
 Each prefab has its own LUA definitions that change how Oblige will treat this prefab. If you have a box.wad prefab, for example, your script file must be box.lua. Check already existing examples of prefab LUA's as some fields are not required depending on circumstance or between types of prefabs.
 
+## A Prefab Struct
+
+Each prefab is encapsulated by a group of fields that look like this:
+
+```LUA
+PREFABS.<name_of_prefab> =
+{
+  <..fields..>
+}
+```
+
 ## Fields
 * **file** - this field simply specifies which WAD is to be loaded. e.g. file = "decor/box.wad"
 * **map** - specifies which map to use for this template.
@@ -51,3 +62,28 @@ Each prefab has its own LUA definitions that change how Oblige will treat this p
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then stretched to meet the floors/ceilings and so on.
   * **{ r1,r2 )** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base.
 * **sink_mode** - true or false. Specifies whether your prefab should sink into the floor or ceiling (true), or if your prefab holes out the floor or ceiling, the room gets holed with it (false).
+
+## Special Fields
+
+* **tex_<wall texture name>** - this allows you to change a wall texture on your prefab. e.g. tex_BIGDOOR1 = "BIGDOOR5" means any wall with BIGDOOR1 will be changed to BIGDOOR5.
+* **flat_<floor texture name>** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
+* **template** - using templates, you can create a new prefab definition based on an already existing one. This is for when you want to create, for example, a door that gets different textures but is still the same door model all throughout. For example:
+
+```
+PREFABS.Basic_door = {
+  file = "decor/mydoor.wad"
+  map = "map01"
+
+  theme = "tech"
+##  <..other fields..>
+}
+
+PREFABS.Basic_door_with_different_texture = {
+  template = "Basic_door"
+
+  theme = "urban"
+}
+
+## In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door, and all declared fields here will overrule whatever is declared from the previous template. 
+## Both Basic_door and Basic_door_with_different_texture will both be spawned as two different prefabs by Obloge.
+```
