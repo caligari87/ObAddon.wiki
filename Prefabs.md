@@ -16,6 +16,8 @@ A typical prefab WAD can contain multiple prefabs, spread over different MAPs. I
 
 In order to start, first create a large room - the actual size of your initial room doesn't matter as it will just house your prefab. Assign all surfaces of this room with the texture '**_NOTHING**'. All surfaces marked with _NOTHING are essentially ignored by Oblige, allowing the room the prefab is to be placed in to fill in these areas instead.
 
+Set this room's brightness to 144.
+
 The following are special texture names Oblige uses for dynamic texturing:
 * **_WALL** - Surfaces marked with this will use the wall texture of the room it's in.
 * **_FLOOR** - Surfaces marked with this will use the floor texture of the room it's in.
@@ -41,7 +43,9 @@ Each prefab has its own LUA definitions that change how Oblige will treat this p
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and and at the ceiling of your prefab**
-* **[axis]_fit** - replacing [axis] with x, y, or z. This specifies how your prefab will be stretched into the location its in. Usually, only a z-fit is necessary. Options are **stretch, frame, {lower bound, upper bound}**.
-* * **Stretch** means your prefab is literally rubberband-stretched from end-to-end.
-* * **Frame** means your prefab will never be stretched, which means it won't spawn outside of strictly the specified **height**.
-* * 
+* **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
+ * **frame** - ensures your prefab is never stretched across walls or from floors to the ceiling. For point prefabs, this means spawning strictly on the specified **height**.
+ * **stretch** - this allows your prefab to be rubberband-stretched from end to end, filling the space intended for it.
+ * **top** - for the z-fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be stretched to the ceiling.
+ * **bottom** - for the z-fit option only, your prefab is placed at the ceiling with the bottom-most vertices stretched down to the floor.
+ * **{ r1,r2 )** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base.
