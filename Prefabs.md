@@ -75,7 +75,7 @@ PREFABS.Basic_door = {
   map = "map01"
 
   theme = "tech"
-##  <..other fields..>
+  <..other fields..>
 }
 
 PREFABS.Basic_door_with_different_texture = {
@@ -84,8 +84,8 @@ PREFABS.Basic_door_with_different_texture = {
   theme = "urban"
 }
 
-# In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door,
-# and all declared fields here will overrule whatever is declared from the previous template. 
-# Both Basic_door and Basic_door_with_different_texture will 
-# both be spawned as two different prefabs by Obloge.
+// In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door,
+// and all declared fields here will overrule whatever is declared from the previous template. 
+// Both Basic_door and Basic_door_with_different_texture will 
+// both be spawned as two different prefabs by Obloge.
 ```
