@@ -69,7 +69,7 @@ PREFABS.<name_of_prefab> =
 * **flat_<floor texture name>** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
 * **template** - using templates, you can create a new prefab definition based on an already existing one. This is for when you want to create, for example, a door that gets different textures but is still the same door model all throughout. For example:
 
-```
+```LUA
 PREFABS.Basic_door = {
   file = "decor/mydoor.wad"
   map = "map01"
@@ -84,6 +84,8 @@ PREFABS.Basic_door_with_different_texture = {
   theme = "urban"
 }
 
-## In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door, and all declared fields here will overrule whatever is declared from the previous template. 
-## Both Basic_door and Basic_door_with_different_texture will both be spawned as two different prefabs by Obloge.
+## In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door,
+## and all declared fields here will overrule whatever is declared from the previous template. 
+## Both Basic_door and Basic_door_with_different_texture will 
+## both be spawned as two different prefabs by Obloge.
 ```
