@@ -8,7 +8,7 @@ There are three basic kinds of prefabs:
 * **Edge prefabs** are wall and fence sections. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
 * **Diagonal prefabs** are diagonal wall and fence sections.
 * **Point prefabs** are various doodads that are placed directly on the floor, such as crates, pillars, and other freestanding decorative objectives. They are NOT actually placed on a seed, but instead on the corners of seeds. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size. The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
-* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammer system.
+* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige generates an L-shaped area, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area.
 
 # What's in Your WAD
 
@@ -29,7 +29,7 @@ If you are making edge or seed prefabs, the south-west bounding box corner of yo
 
 # What's in Your LUA
 
-Each prefab has its own LUA definitions that change how Oblige will treat this prefab. If you have a box.wad prefab, for example, your script file must be box.lua.
+Each prefab has its own LUA definitions that change how Oblige will treat this prefab. If you have a box.wad prefab, for example, your script file must be box.lua. Check already existing examples of prefab LUA's as some fields are not required depending on circumstance or between types of prefabs.
 
 ## Fields
 * **file** - this field simply specifies which WAD is to be loaded. e.g. file = "decor/box.wad"
@@ -43,7 +43,7 @@ Each prefab has its own LUA definitions that change how Oblige will treat this p
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
-* **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and and at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
+* **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
   * **frame** - ensures your prefab is never stretched across walls or from floors to the ceiling. For point prefabs, this means spawning strictly on the specified **height**.
   * **stretch** - this allows your prefab to be rubberband-stretched from end to end, filling the space intended for it.
