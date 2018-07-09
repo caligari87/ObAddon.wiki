@@ -41,6 +41,7 @@ Each prefab has its own LUA definitions that change how Oblige will treat this p
 * **long**
 * **deep**
 * **height** - specifies the minimum height of the room this object can spawn in.
+* **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and and at the ceiling of your prefab**
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
@@ -49,3 +50,4 @@ Each prefab has its own LUA definitions that change how Oblige will treat this p
  * **top** - for the z-fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be stretched to the ceiling.
  * **bottom** - for the z-fit option only, your prefab is placed at the ceiling with the bottom-most vertices stretched down to the floor.
  * **{ r1,r2 )** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base.
+* **sink_mode** - true or false. Specifies whether your prefab should sink into the floor or ceiling (true), or if your prefab holes out the floor or ceiling, the room gets holed with it (false).
