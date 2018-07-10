@@ -61,13 +61,14 @@ PREFABS.<name_of_prefab> =
 * **over** - *no idea what this does*
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x-fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y-fit field influences how the prefab is stretched across the specified amount of seeds.
-* **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Oblige's shape grammers. Known options are:
+* **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Oblige's shape grammars. Known options are:
   * **I** - used for straight connector pieces.
   * **L** - used for L-bend pieces.
   * **U** - used for terminating pieces. (closets, wall cages, wall secrets)
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
+* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are *k_red, k_blue, k_yellow, k_ALL*. k_ALL means this door only opens when all three level keys/skulls are in your inventory.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
@@ -138,11 +139,11 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 ### Caged Monsters
 
-* **8122** - spot for a cage monster with a radius of 20 ()
-* **8123** - same as above, but for monsters with a maximum radius of 32 (lost soul
-* **8124** - same as above, but for monsters with a maximum radius of 48 (imps, former humans, revenants, hell knights, etc.)
-* **8126** - same as above, but for monsters with a maximum radius of 64 (pinkies, spectres)
-* **8126** - same as above, but for monsters with a maximum radius of 128 (like a mancubus or cyberdemon)
+* **8122** - spot for a cage monster with a radius of (I don't think any basic doom critter fits here)
+* **8123** - same as above, but for monsters below a maximum radius of 32 (lost soul)
+* **8124** - same as above, but for monsters below a maximum radius of 48 (imps, former humans, revenants, hell knights, etc.)
+* **8126** - same as above, but for monsters below a maximum radius of 64 (pinkies, spectres)
+* **8126** - same as above, but for monsters below a maximum radius of 128 (like a mancubus or cyberdemon)
 
 ### Closet/Trap Monsters
 
