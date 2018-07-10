@@ -124,11 +124,29 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 ## Reserved Sector Specials for Oblige
 
-**992** - WADFAB_REACHABLE - *no idea what this does*
-**995** - this marks this sector as a MOVER (lift), and forces bottoms of sidedefs to be unpegged.
-**996** - this marks this sector as a DOOR, and forces the tops of sidedefs to be unpegged.
-**997** - WADFAB_DELTA_12 - *no idea what this does*
-**987** - WADFAB_LIGHT_BRUSH - *no idea what this does*
+* **992** - WADFAB_REACHABLE - *no idea what this does*
+* **995** - this marks this sector as a MOVER (lift), and forces bottoms of sidedefs to be unpegged.
+* **996** - this marks this sector as a DOOR, and forces the tops of sidedefs to be unpegged.
+* **997** - WADFAB_DELTA_12 - *no idea what this does*
+* **987** - WADFAB_LIGHT_BRUSH - *no idea what this does*
+
+## Reserved Thing ID's for Oblige
+
+### Caged Monsters
+
+* **8122** - spot for a cage monster with a radius of 20 ()
+* **8123** - same as above, but for monsters with a maximum radius of 32 (lost soul
+* **8124** - same as above, but for monsters with a maximum radius of 48 (imps, former humans, revenants, hell knights, etc.)
+* **8126** - same as above, but for monsters with a maximum radius of 64 (pinkies, spectres)
+* **8126** - same as above, but for monsters with a maximum radius of 128 (like a mancubus or cyberdemon)
+
+### Closer Monsters
+
+* **8132**
+* **8133**
+* **8134**
+* **8136**
+* **8138**
 
 # Common Issues
 
