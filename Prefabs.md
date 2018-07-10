@@ -77,7 +77,7 @@ PREFABS.<name_of_prefab> =
   * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
   * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
-  * **{ r1,r2 )** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
+  * **{ r1,r2 }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
 * **sink_mode** - options "never" or simply not declared. *After some testing, I can no longer figure out what this is actually for...*
 * **solid_ents** - true or false. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - true or false. *no idea what this does, as objects already open to the sky spawn with sky naturally without it anyway*
