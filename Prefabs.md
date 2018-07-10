@@ -16,13 +16,15 @@ A typical prefab WAD can contain multiple prefabs, spread over different MAPs. I
 
 In order to start, first create a large room - the actual size of your initial room doesn't matter as it will just house your prefab. Assign all surfaces of this room with the texture '**_NOTHING**'. All surfaces marked with _NOTHING are essentially ignored by Oblige, allowing the room the prefab is to be placed in to fill in these areas instead.
 
-Set this room's brightness to 144.
+Set this room's brightness to 144. This is the neutral value used by Oblige. Brighter or darker sectors will be offset against the ambient brightness of the room the prefab is placed in.
 
 The following are special texture names Oblige uses for dynamic texturing:
 * **_WALL** - Surfaces marked with this will use the wall texture of the room it's in.
 * **_FLOOR** - Surfaces marked with this will use the floor texture of the room it's in.
+* **_CEIL** - Surfaces marked with this will use the ceiling texture of the room it's in.
 * **_OUTER** - If your prefab connects to another room, _OUTER surfaces will be replaced with the wall textures of that room.
 * **_FLOOR2** - If your prefab connects to another room, _FLOOR2 surfaces will use the texture of that other room.
+* **_CEIL2** - Just like FLOOR2, surface will use the ceiling texture of the other room.
 * **_LIQUID** - This surface will be changed to the liquid texture chosen for that room. If this room has no liquid, it will default to the METAL texture instead.
 
 If you are making edge or seed prefabs, the south-west bounding box corner of your prefab is the origin point ( 0,0 ). If are making a point prefab, the center of the object is the origin.
@@ -49,8 +51,11 @@ PREFABS.<name_of_prefab> =
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows: **edge, diagonal, seed, point** 
 * **env** - specifies the kind of room this prefab should be in. Options are **cave, outdoor, building** with 'building' meaning interior. You can append a ! as a not-operator e.g. !cave means not in caves. Not declaring this field means having the prefab spawn in any type of room outdoor or not.
 * **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
-* **long**
-* **deep**
+* **long** - specifies the width of this prefab. (the total x-axis length)
+* **deep** - specifies the depth of this prefab. (the total y-axis length)
+* **over** - *no idea what this does*
+* **seed_w** - **required for seed prefabs** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms), this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x-fit field to determine how to stretch this prefab in that space.
+* **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y-fit field influences how the prefab is stretched across the specified amount of seeds.
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
