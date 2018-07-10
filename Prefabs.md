@@ -59,8 +59,8 @@ PREFABS.<name_of_prefab> =
 * **long** - specifies the width of this prefab. (the total x-axis length)
 * **deep** - specifies the depth of this prefab. (the total y-axis length)
 * **over** - *no idea what this does*
-* **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x-fit field to determine how to stretch this prefab in that space.
-* **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y-fit field influences how the prefab is stretched across the specified amount of seeds.
+* **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x_fit field to determine how to stretch this prefab in that space.
+* **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
 * **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Oblige's shape grammars. Known options are:
   * **I** - used for straight connector pieces.
   * **L** - used for L-bend pieces.
@@ -74,11 +74,11 @@ PREFABS.<name_of_prefab> =
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
   * **stretch** - this allows your prefab to be rubberband-stretched from end to end, filling the space intended for it.
-  * **top** - for the z-fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
-  * **bottom** - for the z-fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
+  * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
+  * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
   * **{ r1,r2 )** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
-* **sink_mode** - true or false. Specifies whether your prefab should sink into the floor or ceiling (true), or if your prefab holes out the floor or ceiling, the room gets holed with it (false).
+* **sink_mode** - "never" or not declared. Specifies whether your prefab should sink into the floor or ceiling (just don't write the field), or if your prefab holes out the floor or ceiling, the room gets holed with it ("never").
 * **solid_ents** - true or false. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
 * **open_to_sky** - true or false. *no idea what this does, as objects already open to the sky spawn with sky naturally without it anyway*
 
