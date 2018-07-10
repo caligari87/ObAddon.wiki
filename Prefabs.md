@@ -88,10 +88,10 @@ thing_25 =
   impaled_twitch = 50
   gutted_torso = 50
 } 
-```LUA
+```
 This means thing_25 can be randomly changed to become an impaled twitching human or a gutted torso. Another example:
-``` 
-sector_1  = { [0]=90, [1]=15 }
+```LUA
+sector_1 = { [0]=90, [1]=15 }
 ```
 This means the sector with special ID 1 can has high odds (90) of being as itself, or the lower odds of (15) to become a randomly blinking version of itself using sector special 1.
 
