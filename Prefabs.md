@@ -56,6 +56,10 @@ PREFABS.<name_of_prefab> =
 * **over** - *no idea what this does*
 * **seed_w** - **required for seed prefabs** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms), this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x-fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y-fit field influences how the prefab is stretched across the specified amount of seeds.
+* **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Oblige's shape grammers. Known options are:
+  * **I** - used for straight connector pieces.
+  * **L** - used for L-bend pieces.
+  * **U** - used for terminating pieces. (closets, wall cages, wall secrets)
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
