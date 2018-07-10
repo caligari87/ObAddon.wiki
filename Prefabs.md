@@ -52,6 +52,7 @@ PREFABS.<name_of_prefab> =
 * **prob** - the probability for this object to be spawned.
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows: **edge, diagonal, seed, point** 
 * **env** - specifies the kind of room this prefab should be in. Options are **cave, outdoor, building** with 'building' meaning interior. You can append a ! as a not-operator e.g. !cave means not in caves. Not declaring this field means having the prefab spawn in any type of room outdoor or not.
+* **neighbor** - **used for seed prefabs with adjoining rooms** - accepts the same options as 'env', limiting the acceptable adjoining room type.
 * **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
 * **game** - specifies the game this prefab can spawn in such as "doom", "doom2", "hexen", and so on. Not declaring this means this prefab spawns for all games.
 * **engine** - specifies what sourceport this prefab can spawn in i.e. "zdoom", "prboom", and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example)
@@ -66,6 +67,7 @@ PREFABS.<name_of_prefab> =
   * **U** - used for terminating pieces. (closets, wall cages, wall secrets)
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
+* **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
