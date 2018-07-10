@@ -121,3 +121,22 @@ PREFABS.Basic_door_with_different_texture = {
 ```
 
 In this scenario, Basic_door_with_different_texture copies all the properties of Basic_door, and all declared fields here will overrule whatever is declared from the previous template. Both Basic_door and Basic_door_with_different_texture will both be spawned as two different prefabs by Oblige. In this specific example, Basic_door will only spawn on tech-themed maps, while Basic_door_with_different_texture will only spawn in urban-themed maps.
+
+## Reserved Sector Specials for Oblige
+
+**992** - WADFAB_REACHABLE - *no idea what this does*
+**995** - this marks this sector as a MOVER (lift), and forces bottoms of sidedefs to be unpegged.
+**996** - this marks this sector as a DOOR, and forces the tops of sidedefs to be unpegged.
+**997** - WADFAB_DELTA_12 - *no idea what this does*
+**987** - WADFAB_LIGHT_BRUSH - *no idea what this does*
+
+# Common Issues
+
+## Texture Misalignments
+Oblige will usually ignore texture pegging you set from your level editor. While it's easy to build prefabs, testing them to make sure they appear correct is often an issue. As a rule of thumb: prefabs attached to the floor will usually have their top unpegged regardless of your manual setting. Prefabs attached to the ceiling will usually have their bottoms unpegged. Prefabs attached to both floors and ceilings will have no texture pegging at all.
+
+## Thicc Edges
+Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into walls, but press out against them. If you want a wall that occupies space behind it, you may want to create a U-shaped seed prefab instead. Beware that if you are also intending to make thicker walls, these walls will eventually interrupt other level geometry such as stairs - make them thick enough, you might as well prevent the player from passing through this area.
+
+## Vertex Density
+Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with.
