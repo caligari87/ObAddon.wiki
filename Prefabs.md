@@ -51,6 +51,8 @@ PREFABS.<name_of_prefab> =
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows: **edge, diagonal, seed, point** 
 * **env** - specifies the kind of room this prefab should be in. Options are **cave, outdoor, building** with 'building' meaning interior. You can append a ! as a not-operator e.g. !cave means not in caves. Not declaring this field means having the prefab spawn in any type of room outdoor or not.
 * **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
+* **game** - specifies the game this prefab can spawn in such as "doom", "doom2", "hexen", and so on. Not declaring this means this prefab spawns for all games.
+* **engine** - specifies what sourceport this prefab can spawn in i.e. "zdoom", "prboom", and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example)
 * **long** - specifies the width of this prefab. (the total x-axis length)
 * **deep** - specifies the depth of this prefab. (the total y-axis length)
 * **over** - *no idea what this does*
@@ -74,8 +76,27 @@ PREFABS.<name_of_prefab> =
 
 ## Special Fields
 
-* **tex_<wall texture name>** - this allows you to change a wall texture on your prefab. e.g. tex_BIGDOOR1 = "BIGDOOR5" means any wall with BIGDOOR1 will be changed to BIGDOOR5.
-* **flat_<floor texture name>** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
+* **tex_[wall texture]** - this allows you to change a wall texture on your prefab. e.g. tex_BIGDOOR1 = "BIGDOOR5" means any wall with BIGDOOR1 will be changed to BIGDOOR5.
+* **flat_[flat texture]** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
+* **sector_[special_id]** - allows you to change the sector special of all sectors with this existing special.
+* **thing_[type_id]** - allows you to change all entities of this type to another. e.g. thing_25 = impaled_twitch changes all things with type_id 25 (impaled humans) into impaled_twitch (the animated, twitching version).
+
+**Special fields** can also receive a LUA table whereas you can specify multiple options and respective probabilities. For example:
+```LUA
+thing_25 = 
+{
+  impaled_twitch = 50
+  gutted_torso = 50
+} 
+```
+This means thing_25 can be randomly changed to become an impaled twitching human or a gutted torso. Another example:
+``` 
+sector_1  = { [0]=90, [1]=15 }
+```
+This means the sector with special ID 1 can has high odds (90) of being as itself, or the lower odds of (15) to become a randomly blinking version of itself using sector special 1.
+
+## Templates
+
 * **template** - using templates, you can create a new prefab definition based on an already existing one. This is for when you want to create, for example, a door that gets different textures but is still the same door model all throughout. For example:
 
 ```LUA
