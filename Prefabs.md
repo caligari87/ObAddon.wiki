@@ -10,7 +10,7 @@ There are three basic kinds of prefabs:
 * **Edge prefabs** are wall and fence sections. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
 * **Diagonal prefabs** are diagonal wall and fence sections.
 * **Point prefabs** are various doodads that are placed directly on the floor, such as crates, pillars, and other freestanding decorative objectives. They are NOT actually placed on a seed, but instead on the corners of seeds. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size. The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
-* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige generates an L-shaped area, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area.
+* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige generates an L-shaped area, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area. Seeds must be strictly measured. If a seed prefab is 2-seeds wide the physical object must be 256-units wide (2 seeds). If the seed prefab is a shaped connector piece, it must compensate for the front and back walls. i.e. a connecting 2-seed-long hallway is 256-units long (2-seeds) + 32 units (16-unit front wall it drills through towards the 16-unit back wall)
 
 # What's in Your WAD
 
@@ -68,7 +68,8 @@ PREFABS.<name_of_prefab> =
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
-* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are *k_red, k_blue, k_yellow, k_ALL*. k_ALL means this door only opens when all three level keys/skulls are in your inventory.
+* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are *k_red, k_blue, k_yellow, k_ALL, barred*. k_ALL means this door only opens when all three level keys/skulls are in your inventory.
+* **door_action** 
 * **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
 * **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
@@ -88,6 +89,9 @@ PREFABS.<name_of_prefab> =
 * **sector_[special_id]** - allows you to change the sector special of all sectors with this existing special.
 * **line_[special_id]** - functions just like sector_#, except for linedefs.
 * **thing_[type_id]** - allows you to change all entities of this type to another. e.g. thing_25 = impaled_twitch changes all things with type_id 25 (impaled humans) into impaled_twitch (the animated, twitching version).
+* **tag_[id]** - this is used in Oblige's quest generation (locked/switched doors). Options are ?switch_tag or ?door_tag.
+  * ?switch_tag - linedef with tag [id] is treated as a switch for quest generation. This switch will open some other locked door in the level. This linedef should use reserved special 888.
+  * ?door_tag - sector with tag [id] is treated as a door for quest generation.
 
 **Special fields** can also receive a LUA table whereas you can specify multiple options and respective probabilities. For example:
 ```LUA
@@ -136,6 +140,10 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 ## Reserved Thing ID's for Oblige
 
 * **8166** - spot for an item to pickup. Can be influenced with **item_kind** field to limit what item this should be.
+
+## Reserved Linedef Specials for Oblige
+
+* **888** - this linedef will be used as a switch for quest generation in Oblige e.g. this switch can open some other switched door in the level.
 
 ### Caged Monsters
 
