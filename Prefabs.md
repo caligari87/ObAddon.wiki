@@ -132,6 +132,8 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 ## Reserved Thing ID's for Oblige
 
+* **8166** - spot for an item to pickup. Can be influenced with **item_kind** field to limit what item this should be.
+
 ### Caged Monsters
 
 * **8122** - spot for a cage monster with a radius of 20 ()
@@ -140,9 +142,9 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 * **8126** - same as above, but for monsters with a maximum radius of 64 (pinkies, spectres)
 * **8126** - same as above, but for monsters with a maximum radius of 128 (like a mancubus or cyberdemon)
 
-### Closer Monsters
+### Closet/Trap Monsters
 
-* **8132**
+* **8132** - same template pattern as caged monsters above
 * **8133**
 * **8134**
 * **8136**
@@ -158,3 +160,6 @@ Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into
 
 ## Vertex Density
 Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with.
+
+## Error Reporting
+Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, Oblige does not report which exact prefabs are the problems. This can be solved by overwriting your scripts/prefabs.lua with this [modified version](https://cdn.discordapp.com/attachments/405209859878027265/465728422241370114/prefab.lua), which specifies which map in what WAD the error was encountered.
