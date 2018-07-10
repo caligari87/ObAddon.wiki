@@ -83,6 +83,7 @@ PREFABS.<name_of_prefab> =
 * **tex_[wall texture]** - this allows you to change a wall texture on your prefab. e.g. tex_BIGDOOR1 = "BIGDOOR5" means any wall with BIGDOOR1 will be changed to BIGDOOR5.
 * **flat_[flat texture]** - this allows you to change a floor texture on your prefab. e.g. flat_CRATTOP = "FLOOR4_8" means any floor/ceiling textured with CRATTOP will be changed to FLOOR4_8.
 * **sector_[special_id]** - allows you to change the sector special of all sectors with this existing special.
+* **line_[special_id]** - functions just like sector_#, except for linedefs.
 * **thing_[type_id]** - allows you to change all entities of this type to another. e.g. thing_25 = impaled_twitch changes all things with type_id 25 (impaled humans) into impaled_twitch (the animated, twitching version).
 
 **Special fields** can also receive a LUA table whereas you can specify multiple options and respective probabilities. For example:
