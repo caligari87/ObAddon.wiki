@@ -70,8 +70,8 @@ PREFABS.<name_of_prefab> =
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
 * **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are *k_red, k_blue, k_yellow, k_ALL, barred*. k_ALL means this door only opens when all three level keys/skulls are in your inventory.
 * **door_action** 
-* **bound_z1** - the lower bound of this object's bounding box. With this, you can create objects that sink under the floor by having your prefab go below 0 on the z-axis.
-* **bound_z2** - the upper bound of this object's bounding box. Same as bound_z1, you can extend your prefab into the cieling above. **As a note, your bound_z's usually would just start from 0 and end at the ceiling of your prefab** You won't actually need to declare this if your prefab doesn't touch the ceiling.
+* **bound_z1** - the lower bound of this object's bounding box.
+* **bound_z2** - the upper bound of this object's bounding box. 
 * **[axis]_fit** - Replace [axis] with x, y, or z. This determines how your prefab is stretched on the chosen axis. The following are the options:
   * **stretch** - this allows your prefab to be rubberband-stretched from end to end, filling the space intended for it.
   * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
