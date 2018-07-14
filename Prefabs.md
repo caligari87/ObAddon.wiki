@@ -166,11 +166,15 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 ## Texture Alignment
 Oblige ignores wall texture pegging set in the WAD. For specific cases such as lifts, texture pegging is achieved instead by using a reserved sector special for Oblige - i.e. 995 for lifts (bottom-unpegged), 996 for doors or crushers (top-unpegged). Any texture with a (0, 0) offset in either x or y-axis will have their alignments based on Oblige's world space, ignoring how it looks in the map editor. Any texture with a non-0 offset will have their texture alignments obeyed by Oblige. In order to force-align a texture that should have a naturally (0, 0) alignment, use (1, 1) instead. Oblige will rectify the offset by subtracting 1.
 
-If a sector's floor is raised above the base ground level, the sidedef texture will receive top-unpegging.
+Oblige sets pegging on whether a sidedef texture is entirely defined instead:
 
-If a sector's ceiling is sunk from the base ceiling level, the sidedef texture will receive bottom-unpegging.
+A sidedef with a lower texture defined is set as top-unpegged.
 
-One-sided walls of a sector are strictly unpegged always.
+A sidedef with an upper texture defined is set as bottom-unpegged.
+
+A sidedef with both a lower and upper texture defined is top-and-bottom pegged.
+
+A sidedef with a middle texture defined is entirely unpegged, and removes the pegging of bottom and top textures as well regardless of them being defined or not.
 
 ## Thicc Edges
 Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into walls, but press out against them. If you want a wall that occupies space behind it, you may want to create a U-shaped seed prefab instead. Beware that if you are also intending to make thicker walls, these walls will eventually interrupt other level geometry such as stairs - make them thick enough, you might as well prevent the player from passing through this area.
