@@ -163,8 +163,8 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 # Common Issues
 
-## Texture Misalignments
-Oblige will usually ignore texture pegging you set from your level editor. While it's easy to build prefabs, testing them to make sure they appear correct is often an issue. As a rule of thumb: prefabs attached to the floor will usually have their top unpegged regardless of your manual setting. Prefabs attached to the ceiling will usually have their bottoms unpegged. Prefabs attached to both floors and ceilings will have no texture pegging at all.
+## Texture Alignment
+Oblige ignores wall texture pegging set in the WAD. For specific cases such as lifts, texture pegging is achieved instead by using a reserved sector special for Oblige - i.e. 995 for lifts (bottom-unpegged), 996 for doors or crushers (top-unpegged). Any texture with a non-0 offset in either x or y-axis will have their alignments based on Oblige's world space, rather than the alignment visible in the map editor. In order to force-align a texture that should have a naturally (0, 0) alignment, use (1, 1) instead. Oblige will rectify the offset by subtracting 1.
 
 ## Thicc Edges
 Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into walls, but press out against them. If you want a wall that occupies space behind it, you may want to create a U-shaped seed prefab instead. Beware that if you are also intending to make thicker walls, these walls will eventually interrupt other level geometry such as stairs - make them thick enough, you might as well prevent the player from passing through this area.
