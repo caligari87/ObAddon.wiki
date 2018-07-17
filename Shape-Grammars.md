@@ -44,7 +44,7 @@ Here are the various symbols used in both the pattern match and effect, as far a
 * `!` - this element is *strictly* free.
 
 * `~` - this element is liquid.
-* `#` - this element is disabled. Usually used only in the effect side. This element forces this area to be walled-off, and no other shape can connect to this element.
+* `#` - this element is disabled. Usually used only in the effect side. This element forces this area to be walled-off, and the shape grammar cannot open it again.
 * `=` - this element is a bridge. A bridge prefab will later fill in this entire area. (Currently only found in park outdoors...) 
 
 * `1`, `2`, `3` - this element is an open room. (Only 1 is actually used, but the other numbers can probably also be used. The numbers are likely used for matching between specific rooms - think a puzzle piece where the 'socket' is different in one side. i.e. a `2` socket can only be plugged-in by another `2`)
@@ -97,3 +97,10 @@ EXIT - Oblige will pick an EXIT shape to terminate the map.
 GROW - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
 SPROUT - Oblige will use this rule as a lower priority from GROW.(?)
 DECORATE - Oblige will use this rule as a lower priority from SPROUT.(?)
+
+# Tips and Common Errors
+## Shape Openness
+Much like the example regarding Lego slope bricks above, it is best for shapes to have as many plain borders as possible so it has more possibilities for matching against more shape rules. Oblige can accidentally close off a room with a dead ends, forcing the map to become smaller (and therefore terminate early)
+
+## No Outdoor Liquid Borders
+Liquid tiles apparently cannot be used in the edge of any right-hand side of a rule unless the rule is strictly used indoors (`env = "!outdoor"`). Oblige doesn't seem to support resolving how a liquid from another room borders against an outdoor park. For a liquid tile to be used for outdoor shapes, it must be closed off from the edge by an extra non-liquid space.
