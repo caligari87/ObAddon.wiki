@@ -92,11 +92,11 @@ diagonals =
 ```
 
 ## Rule Actions
-ROOT - Oblige will pick a ROOT shape first out of all other shapes to start from.
-EXIT - Oblige will pick an EXIT shape to terminate the map.
-GROW - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
-SPROUT - Oblige will use this rule as a lower priority from GROW.(?)
-DECORATE - Oblige will use this rule as a lower priority from SPROUT.(?)
+`ROOT` - Oblige will pick a ROOT shape first out of all other shapes to start from.
+`EXIT` - Oblige will pick an EXIT shape to terminate the map.
+`GROW` - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
+`SPROUT` - Oblige will use this rule as a lower priority from GROW.(?)
+`DECORATE` - Oblige will use this rule as a lower priority from SPROUT.(?)
 
 # Tips and Common Errors
 ## Shape Openness
