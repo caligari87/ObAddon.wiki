@@ -59,7 +59,7 @@ There are other match elements but they don't have examples in use.
 
 ### Special elements
 * `A` - effect-only. This element specifies the beginning of a new area in the same room. A new area possesses new floor, ceiling heights, textures, etc.
-* `R` - effect-only. This element specifies the beginning of a new room
+* `R` - effect-only. This element specifies the beginning of a new room entirely. The new room will have different wall textures, monster setups, possibly locked behind a quest (switch or key), can become a cave, outdoor area, etc. This is usually used to specify a new room entirely exists behind a joiner or so.
 * `C` - this element is to be a monster cage.
 * `J` - this element is to be a joiner. Joiners are eventually replaced by joiner prefabs.
 * `T` - this element is a closet. Secrets, item closets, exit closets, trap closets, and start closets are eventually rendered in place.
