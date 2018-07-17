@@ -51,6 +51,8 @@ PREFABS.<name_of_prefab> =
 * **map** - specifies which map to use for this template.
 * **prob** - the probability for this object to be spawned.
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows: **edge, diagonal, seed, point** 
+* **group** - this is a field that accepts a string. All prefabs that share the same string on this field will always be used with each other in a single room. (ex: low_gap) If this field is to be used, the group will only be recognized if it's also defined in the game's theme.lua.
+* **kind* - this is used to further specify what sort of prefab this is. Oblige actually uses the folder a prefab it's in to identify its kind with this likely overwriting it if declared. (ex: 'light' for light fixtures, 'arch' for edge openings)
 * **env** - specifies the kind of room this prefab should be in. Options are **cave, outdoor, building** with 'building' meaning interior. You can append a ! as a not-operator e.g. !cave means not in caves. Not declaring this field means having the prefab spawn in any type of room outdoor or not.
 * **neighbor** - **used for seed prefabs with adjoining rooms** - accepts the same options as 'env', limiting the acceptable adjoining room type.
 * **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
