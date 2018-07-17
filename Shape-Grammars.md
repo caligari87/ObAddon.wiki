@@ -92,11 +92,12 @@ diagonals =
 ```
 
 ## Rule Actions
-`ROOT` - Oblige will pick a ROOT shape first out of all other shapes to start from.
-`EXIT` - Oblige will pick an EXIT shape to terminate the map.
-`GROW` - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
-`SPROUT` - Oblige will use this rule as a lower priority from GROW.(?)
-`DECORATE` - Oblige will use this rule as a lower priority from SPROUT.(?)
+* `ROOT` - Oblige will pick a ROOT shape first out of all other shapes to start from.
+* `EXIT` - Oblige will pick an EXIT shape to terminate the map.
+* `GROW` - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
+* `SPROUT` - Oblige will use this rule as a lower priority from GROW.(?)
+* `DECORATE` - Oblige will use this rule as a lower priority from SPROUT.(?)
+Think of an artificial Christmas tree - you place the base first (ROOT), attach the stem and branches from there (GROW), attach the plastic leaves (SPROUT), attach the lights and Christmas balls (DECORATE), and add a star on top as a finish. (EXIT)
 
 # Tips and Common Errors
 ## Shape Openness
