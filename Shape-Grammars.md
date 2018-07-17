@@ -40,32 +40,56 @@ The name of this rule is also significant - Oblige identifies what sort of actio
 Here are the various symbols used in both the pattern match and effect, as far as they can be known via example.
 
 ### Basic Elements
-* . - this element is free - it has nothing in it (no room, no stairs, no whatever).
-* ! - this element is *strictly* free.
+* `.` - this element is free - it has nothing in it (no room, no stairs, no whatever).
+* `!` - this element is *strictly* free.
 
-* ~ - this element is liquid.
-* # - this element is disabled. Usually used only in the effect side. This element forces this area to be walled-off, and no other shape can connect to this element.
-* = - this element is a bridge. A bridge prefab will later fill in this entire area. (Currently only found in park outdoors...) 
+* `~` - this element is liquid.
+* `#` - this element is disabled. Usually used only in the effect side. This element forces this area to be walled-off, and no other shape can connect to this element.
+* `=` - this element is a bridge. A bridge prefab will later fill in this entire area. (Currently only found in park outdoors...) 
 
-* 1, 2, 3 - this element is an open room. (Only 1 is actually used, but the other numbers can probably also be used. The numbers are likely used for matching between specific rooms - think a puzzle piece where the 'socket' is different in one side. i.e. a '2' socket can only be plugged-in by another '2')
+* `1`, `2`, `3` - this element is an open room. (Only 1 is actually used, but the other numbers can probably also be used. The numbers are likely used for matching between specific rooms - think a puzzle piece where the 'socket' is different in one side. i.e. a `2` socket can only be plugged-in by another `2`)
 
 ### Staircase elements
-* <, V, >, ^ - this element is a staircase. Must be strictly used in conjunction with 'A' in that the staircase must end in an 'A' element. See the 'A' element below.
-* S - this element is a staircase, but without a defined direction. (there's no example on how to use this, but this was probably used for things like spiral staircases, as the code comment suggests defining some sort of info table for it)
+* `<`, `V`, `>`, `^` - this element is a staircase. Must be strictly used in conjunction with 'A' in that the staircase must end in an `A` element. See the `A` element below.
+* `S` - this element is a staircase, but without a defined direction. (there's no example on how to use this, but this was probably used for things like spiral staircases, as the code comment suggests defining some sort of info table for it)
 
 ### 'Magic' (match-only) elements
-* x - This element is a wildcard. It can be anything, such as an open space or walled off. It is usually used to allow shapes to have some wiggle room in connecting to others.
+* `x` - This element is a wildcard. It can be anything, such as an open space or walled off. It is usually used to allow shapes to have some wiggle room in connecting to others.
+There are other match elements but they don't have examples in use.
 
 ### Special elements
-* A - effect-only. This element specifies the beginning of a new area in the same room. A new area possesses new floor, ceiling heights, textures, etc.
-* R - effect-only. This element specifies the beginning of a new room
-* C - this element is to be a monster cage.
-* J - this element is to be a joiner. Joiners are eventually replaced by joiner prefabs.
-* T - this element is a closet. Secrets, item closets, exit closets, trap closets, and start closets are eventually rendered in place.
+* `A` - effect-only. This element specifies the beginning of a new area in the same room. A new area possesses new floor, ceiling heights, textures, etc.
+* `R` - effect-only. This element specifies the beginning of a new room
+* `C` - this element is to be a monster cage.
+* `J` - this element is to be a joiner. Joiners are eventually replaced by joiner prefabs.
+* `T` - this element is a closet. Secrets, item closets, exit closets, trap closets, and start closets are eventually rendered in place.
 
 ### Diagonals
-* / - this element specifies this is a diagonal transitioning between two kinds of elements. (running from lower-left to upper-right)
-* % - this element specifies this is a diagonal. (running from upper-left to lower-right)
+* `/` - this element specifies this is a diagonal transitioning between two kinds of elements. (running from lower-left to upper-right)
+* `%` - this element specifies this is a diagonal. (running from upper-left to lower-right)
+
+Diagonals require specification on what the diagonal transitions to by declaring a `diagonals = {}` struct. For example, assume the following room:
+
+```LUA
+"11111"
+"1/~%1"
+"1~~~1"
+"1%~/1"
+"11111"
+```
+
+This room specifies four diagonals - the diagonals struct will probably look like this:
+
+```
+diagonals =
+{
+  "1~","~1" -- Specify the diagonal's attributes in the order of them being read left-right, top-down.
+  "1~","~1" -- This means the first diagonal will transition from an open room to a liquid.
+}
 
 ## Rule Actions
-ROOT - 
+ROOT - Oblige will pick a ROOT shape first out of all other shapes to start from.
+EXIT - Oblige will pick an EXIT shape to terminate the map.
+GROW - Oblige will use this rule to grow new shapes from a ROOT and other GROWn shapes.
+SPROUT - Oblige will use this rule as a lower priority from GROW.(?)
+DECORATE - Oblige will use this rule as a lower priority from SPROUT.(?)
