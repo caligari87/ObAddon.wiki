@@ -54,7 +54,7 @@ Here are the various symbols used in both the pattern match and effect, as far a
 * `S` - this element is a staircase, but without a defined direction. (there's no example on how to use this, but this was probably used for things like spiral staircases, as the code comment suggests defining some sort of info table for it)
 
 ### 'Magic' (match-only) elements
-* `x` - This element is a wildcard. It can be anything, such as an open space or walled off. It is usually used to allow shapes to have some wiggle room in connecting to others.
+* `x` - This element is a wildcard. It can be anything, such as an open space or walled off. It is usually used to allow shapes to have some wiggle room in connecting to others. If this element is used in the pattern match side, it cannot be changed and must also appear as-is in the same place in the right-hand side.
 There are other match elements but they don't have examples in use.
 
 ### Special elements
@@ -71,21 +71,25 @@ There are other match elements but they don't have examples in use.
 Diagonals require specification on what the diagonal transitions to by declaring a `diagonals = {}` struct. For example, assume the following room:
 
 ```LUA
-"11111"
-"1/~%1"
-"1~~~1"
-"1%~/1"
-"11111"
+structure =
+{
+  ".....","11111"
+  ".....","1/~%1"
+  ".....","1~~~1"
+  ".....","1%~/1"
+  "x111x","x111x"
+}
 ```
 
 This room specifies four diagonals - the diagonals struct will probably look like this:
 
-```
+```LUA
 diagonals =
 {
   "1~","~1" -- Specify the diagonal's attributes in the order of them being read left-right, top-down.
   "1~","~1" -- This means the first diagonal will transition from an open room to a liquid.
 }
+```
 
 ## Rule Actions
 ROOT - Oblige will pick a ROOT shape first out of all other shapes to start from.
