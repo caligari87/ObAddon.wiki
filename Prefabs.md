@@ -6,7 +6,7 @@ Oblige performs CSG (binary operations), to additively combine prefabs into a ge
 
 # Types of Prefabs
 
-There are three basic kinds of prefabs:
+There are a few basic kinds of prefabs:
 * **Edge prefabs** are wall and fence sections. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
 * **Diagonal prefabs** are diagonal wall and fence sections.
 * **Point prefabs** are various doodads that are placed directly on the floor, such as crates, pillars, and other freestanding decorative objectives. They are NOT actually placed on a seed, but instead on the corners of seeds. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size. The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
