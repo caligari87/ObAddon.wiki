@@ -7,10 +7,10 @@ Oblige performs CSG (binary operations), to additively combine prefabs into a ge
 # Types of Prefabs
 
 There are a few basic kinds of prefabs:
-* **Edge prefabs** are wall and fence sections. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
+* **Edge prefabs** are wall and fence sections as well as doors or archways on certain occasions. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
 * **Diagonal prefabs** are diagonal wall and fence sections.
-* **Point prefabs** are various doodads that are placed directly on the floor, such as crates, pillars, and other freestanding decorative objectives. They are NOT actually placed on a seed, but instead on the corners of seeds. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size. The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
-* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige generates an L-shaped area, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area. Seeds must be strictly measured. If a seed prefab is 2-seeds wide the physical object must be 256-units wide (2 seeds). If the seed prefab is a shaped connector piece, it must compensate for the front and back walls. i.e. a connecting 2-seed-long hallway is 256-units long (2-seeds) + 32 units (16-unit front wall it drills through towards the 16-unit back wall)
+* **Point prefabs** are various doodads that are placed directly on the floor, such as crates, pillars, and other freestanding decorative objects along with important points such as item/key pedestals. They are NOT actually placed on a seed, but instead on the corners of seeds. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size. The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
+* **Seed prefabs** are prefabs that occupy especially designated sections of a map. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige's grammar generates an L-shaped joiner, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area. Seeds must be strictly measured. If a seed prefab is 2-seeds wide the physical object must be 256-units wide (2 seeds). If the seed prefab is a shaped connector piece, it must compensate for the front and back walls. i.e. a connecting 2-seed-long hallway is 256-units long (2-seeds) + 32 units (16-unit front wall it drills through towards the 16-unit back wall)
 
 # What's in Your WAD
 
@@ -58,15 +58,15 @@ PREFABS.<name_of_prefab> =
 * **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
 * **game** - specifies the game this prefab can spawn in such as "doom", "doom2", "hexen", and so on. Not declaring this means this prefab spawns for all games.
 * **engine** - specifies what sourceport this prefab can spawn in i.e. "zdoom", "prboom", and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example)
-* **long** - specifies the width of this prefab. (the total x-axis length)
-* **deep** - specifies the depth of this prefab. (the total y-axis length)
-* **over** - *no idea what this does*
+* **long** - seemingly unused (possibly leftover from 6.x)
+* **deep** - specifies the extra depth of this prefab. (the extra y-axis length, such as on seed prefabs where it must occupy the seed space + the walls opening on either side)
+* **over** - seemingly unused (possibly leftover from 6.x)
 * **seed_w** - **required for seed prefabs and edge prefabs that occupy more than 1 seed** - specifies the width (x-axis length) in seeds (remember that 128-units is a single 'seed' in Oblige terms) this will fill. If a prefab, for example, is defined to be 3-seeds wide but the actual model less than that, Oblige will use the x_fit field to determine how to stretch this prefab in that space.
 * **seed_h** - **required for seed prefabs** - specifies the depth (y-axis length) in seeds. Much like seed_w, the y_fit field influences how the prefab is stretched across the specified amount of seeds.
 * **shape** - **required for seed prefabs** - specifies the implied layout shape of this prefab based on Oblige's shape grammars. Known options are:
-  * **I** - used for straight connector pieces.
-  * **L** - used for L-bend pieces.
-  * **U** - used for terminating pieces. (closets, wall cages, wall secrets)
+  * **I** - used for straight joiners.
+  * **L** - used for L-bend joiners.
+  * **U** - used for terminating pieces. (closets, wall cages, wall secrets) Does not actually seem necessary.
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
@@ -82,7 +82,7 @@ PREFABS.<name_of_prefab> =
   * **{ r1,r2 }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
 * **sink_mode** - options "never" or simply not declared. *After some testing, I can no longer figure out what this is actually for...*
 * **solid_ents** - true or false. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
-* **open_to_sky** - true or false. *no idea what this does, as objects already open to the sky spawn with sky naturally without it anyway*
+* **open_to_sky** - true or false. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
 
 ## Special Fields
 
@@ -137,7 +137,7 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 * **995** - this marks this sector as a MOVER (lift), and forces bottoms of sidedefs to be unpegged.
 * **996** - this marks this sector as a DOOR, and forces the tops of sidedefs to be unpegged.
 * **997** - WADFAB_DELTA_12 - *no idea what this does*
-* **987** - WADFAB_LIGHT_BRUSH - *no idea what this does*
+* **987** - WADFAB_LIGHT_BRUSH - even if this sector is marked _NOTHING on the floor and ceiling, Oblige will adopt the sector's brightness setting
 
 ## Reserved Thing ID's for Oblige
 
@@ -175,4 +175,4 @@ Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into
 Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with.
 
 ## Error Reporting
-Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, Oblige does not report which exact prefabs are the problems. This can be solved by overwriting your scripts/prefabs.lua with this [modified version](https://cdn.discordapp.com/attachments/405209859878027265/465728422241370114/prefab.lua), which specifies which map in what WAD the error was encountered.
+Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, Oblige does not report which exact prefabs are the problems. More detailed error reporting is part of ObAddon's features. (specifically from prefab.lua, if you wish to work on a vanilla 7.7 base)
