@@ -188,6 +188,6 @@ Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into
 Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with.
 
 ## Error Reporting
-Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, Oblige does not report which exact prefabs are the problems. More detailed error reporting is part of ObAddon's features. (specifically from prefab.lua, if you wish to work on a vanilla 7.7 base)
+Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, vanilla Oblige does not report which exact prefabs are the problems. More detailed error reporting is part of ObAddon's features, particularly with the Debug LOG Control.
 
 Also see: [OBLIGE Glossary](http://oblige.sourceforge.net/doc_glossary.html)
