@@ -52,16 +52,16 @@ PREFABS.<name_of_prefab> =
 ```
 
 ## Fields
-* **file** - this field simply specifies which WAD is to be loaded. e.g. file = "decor/box.wad"
+* **file** - this field simply specifies which WAD is to be loaded. e.g. `file = "decor/box.wad"`
 * **map** - specifies which map to use for this template.
 * **prob** - the probability for this object to be spawned.
 * **rank** - gives a special priority for this object to be spawned. For example, a fab with rank=1 but prob=1 is prioritized for spawning over a prefab with a lower rank, or without a rank that has a higher prob value.
 * **where** - specifies what kind of prefab this is and where it is to be placed. Options are stated as per above as follows: **edge, diagonal, seed, point** 
 * **group** - this is a field that accepts a string. All prefabs that share the same string on this field will always be used with each other in a single room. (ex: low_gap) If this field is to be used, the group will only be recognized if it's also defined in the game's theme.lua.
 * **kind* - this is used to further specify what sort of prefab this is. Oblige actually uses the folder a prefab it's in to identify its kind with this likely overwriting it if declared. (ex: 'light' for light fixtures, 'arch' for edge openings)
-* **env** - specifies the kind of room this prefab should be in. Options are **cave, outdoor, building** with 'building' meaning interior. You can append a ! as a not-operator e.g. !cave means not in caves. Not declaring this field means having the prefab spawn in any type of room outdoor or not.
-* **neighbor** - **used for seed prefabs with adjoining rooms** - accepts the same options as 'env', limiting the acceptable adjoining room type.
-* **theme** - specifies what theme this prefab can be used in. The themes are **tech, urban, hell**. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes.
+* **env** - specifies the kind of room this prefab should be in. Options are `cave`, `outdoor`, and `building` with 'building' meaning interior. You can append a ! as a not-operator e.g. `!cave` means not in `caves`. Not declaring this field or declaring `field="any"` means having the prefab spawn in any type of environment.
+* **neighbor** - **used for seed prefabs with adjoining rooms** - accepts the same options as `env`, limiting the acceptable adjoining room type.
+* **theme** - specifies what theme this prefab can be used in. The themes are `"tech"`, `"urban"`, `"hell"`. Much like the env field, you can use a not-operator as well. Not declaring this field means this prefab will spawn in all themes. For Doom 1-ish games `"deimos"` and `"flesh"` are available. For ObAddon specifically, `"tech"` and `"hell"` are treated as Deimos theme-compatible fabs. `"urban"` and `"hell"` fabs are treated as The Flesh theme-compatible fabs.
 * **game** - specifies the game this prefab can spawn in such as "doom", "doom2", "hexen", and so on. Not declaring this means this prefab spawns for all games.
 * **engine** - specifies what sourceport this prefab can spawn in i.e. "zdoom", "prboom", and so on. Not declaring this means this prefab spawns for all sourceports. (you may want to prevent ZDoom slope prefabs from being used in non-ZDoom ports for example)
 * **long** - seemingly unused (possibly leftover from 6.x)
@@ -91,10 +91,11 @@ PREFABS.<name_of_prefab> =
 * **open_to_sky** - <true> or <false>. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
 ### ObAddon-specific fields
 * **on_liquids** - accepts <"never"> or <"always">. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
-* **on_scenics** - accepts <"never">. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
-* **can_be_on_roads** - accepts <true>. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)
-* **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a <hard> replacement.
-* **replace_mode** - accepts <"hard"> or <"soft">. Hard replacement causes the fab to be replaced to be completely removed along with its templates. Soft replacement simply causes the fab to be replaced have a probability of zero. Soft replacement is preferred most of the time.
+* **on_scenics** - accepts `"never"`. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
+* **can_be_on_roads** - accepts `true`. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)
+* **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a `hard` replacement.
+* **replace_mode** - accepts `"hard"` or `"soft"`. Hard replacement causes the fab to be replaced to be completely removed along with its templates. Soft replacement simply causes the fab to be replaced have a probability of zero. Soft replacement is preferred most of the time.
+* **need_solid_back** - accepts `true`. For edge fabs only, this ensures that the seed behind this edge is completely solid, a necessity for things like fake doors and windows.
 
 ## Special Fields
 
