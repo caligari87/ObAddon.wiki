@@ -88,7 +88,13 @@ PREFABS.<name_of_prefab> =
   * **{ r1,r2 }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
 * **sink_mode** - only option is "never" or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Oblige makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks.
 * **solid_ents** - true or false. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
-* **open_to_sky** - true or false. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
+* **open_to_sky** - <true> or <false>. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
+### ObAddon-specific fields
+* **on_liquids** - accepts <"never"> or <"always">. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
+* **on_scenics** - accepts <"never">. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
+* **can_be_on_roads** - accepts <true>. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)
+* **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a <hard> replacement.
+* **replace_mode** - accepts <"hard"> or <"soft">. Hard replacement causes the fab to be replaced to be completely removed along with its templates. Soft replacement simply causes the fab to be replaced have a probability of zero. Soft replacement is preferred most of the time.
 
 ## Special Fields
 
