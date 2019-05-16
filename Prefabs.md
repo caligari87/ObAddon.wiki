@@ -76,7 +76,7 @@ PREFABS.<name_of_prefab> =
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
-* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are *k_red, k_blue, k_yellow, k_ALL, barred*. k_ALL means this door only opens when all three level keys/skulls are in your inventory.
+* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch elsewhere.
 * **door_action** 
 * **bound_z1** - the lower bound (in z-axis) of this object's bounding box.
 * **bound_z2** - the upper bound (in z-axis) of this object's bounding box. 
@@ -85,12 +85,12 @@ PREFABS.<name_of_prefab> =
   * **top** - for the z_fit option only, this means your prefab is placed from the floor and then the topmost vertices of your prefab will be pulled to the ceiling.
   * **bottom** - for the z_fit option only, your prefab is placed at the ceiling with the bottom-most vertices pulled down to the floor.
   * **frame** - your prefab is placed at the dead center. Think center-aligning text. The bounds of your prefab are then pulled to meet the floors/ceilings and so on. Think, uhh, Hellraiser.
-  * **{ r1,r2 }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. { 48,56 }. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it.
-* **sink_mode** - only option is "never" or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Oblige makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks.
-* **solid_ents** - true or false. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
-* **open_to_sky** - <true> or <false>. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
+  * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs.
+* **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Oblige makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks.
+* **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
+* **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos. As of the current Oblige/ObAddon build, only importants (key-containers, starts, exits) seem to spawn when **open_to_sky** is declared.
 ### ObAddon-specific fields
-* **on_liquids** - accepts <"never"> or <"always">. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
+* **on_liquids** - accepts `"never"` or `"always"`. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
 * **on_scenics** - accepts `"never"`. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
 * **can_be_on_roads** - accepts `true`. Allows a decorative point fab to spawn over a road area in Streets Mode. **sink_mode** will override this functionality as Street Mode roads are considered sinks. (despite them not being 'sunken', they are simply technically rendered as sinks.)
 * **replaces** - accepts the name of another prefab. When Epic Textures module is on, this fab replaces the fab in the field based on the behavior defined in the **replace_mode** field. If the **replace_mode** field is not defined, it is assumed to be a `hard` replacement.
