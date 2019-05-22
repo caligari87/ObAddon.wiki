@@ -15,7 +15,7 @@ While prefabs fulfill a lot of functions for the game, they can be best categori
 freestanding decorative objects along with important points such as item/key pedestals, including start and exit fabs if a closet doesn't exist for a seed fab to spawn in place of. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size based on the Chunk is to be placed in.
 
 > A decorative tech-themed point prefab, and one of the oldest in ObAddon.
-![](https://i.imgur.com/Rge6u7j.png)
+![](https://i.imgur.com/Q8dTMcI.png)
 
 # BEFORE YOU BUILD THAT THANG
 
