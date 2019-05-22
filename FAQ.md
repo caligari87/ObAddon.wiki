@@ -1,0 +1,1 @@
+ObAddon is in fact a play on Abaddon, ObAddon specifically meaning Oblige Addon as it uses Oblige's Addon system.
