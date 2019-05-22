@@ -6,14 +6,12 @@ Oblige performs CSG (binary operations), to additively combine prefabs into a ge
 
 # Types of Prefabs
 
-There are a few basic kinds of prefabs:
-* **Edge prefabs** are wall and fence sections as well as doors or archways on certain occasions. They are typically 128-units tall and wide, and 16-units deep. (important to note, Oblige refers to a single 'grid space' as 'seeds' as per the glossary, and represents a space that is 128-units on that x and y-axis.)
+While prefabs fulfill a lot of functions for the game, they can be best categorized by `where` they are positioned.
+* **Edge prefabs** are wall and fence sections as well as doors or archways on certain occasions.
 * **Diagonal prefabs** are diagonal wall and fence sections.
-* **Seed prefabs** are prefabs that occupy especially designated sections of a map, usually CLOSETS or JOINERS. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system. For example, if Oblige's grammar generates an L-shaped JOINER, it will attempt to look for a seed prefab that is specified to fit in that L-shaped area. Seeds must be strictly measured. If a seed prefab is 2-seeds wide the physical object must be 256-units wide (2 seeds). If the seed prefab is a shaped connector piece, it must compensate for the front and back walls. i.e. a connecting 2-seed-long hallway is 256-units long (2-seeds) + 32 units (16-unit front wall it drills through towards the 16-unit back wall). Seed prefabs can be functional or decorative. Start, exit, and item seed fabs are spawned where CLOSET seeds in the map are marked by the shape grammars, while keyed doors, barred doors, and other room-to-room connections are spawned where JOINER seeds are marked.
+* **Seed prefabs** are prefabs that occupy especially designated sections of a map, usually CLOSETS or JOINERS. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages all fall under seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system.
 * **Point prefabs** are various fabs that are placed directly on the floor, such as crates, pillars, and other 
-freestanding decorative objects along with important points such as item/key pedestals, including start and exit fabs if a closet doesn't exist for a seed fab to spawn in place of. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size.+ The lowest room in Oblige is 128 units tall. Taller point prefabs will not fit in rooms with ceilings lower than the actual designated height.
-
-+ Oblige actually further subdivides sections in a room into squares called Chunks. The Chunk's actual width decides what point prefab can fit inside.
+freestanding decorative objects along with important points such as item/key pedestals, including start and exit fabs if a closet doesn't exist for a seed fab to spawn in place of. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size based on the Chunk is to be placed in.
 
 # BEFORE YOU BUILD THAT THANG
 
@@ -56,6 +54,8 @@ There are special additional sizes but only for Urban Streets mode, due to how O
 `4x1, 4x2,`
 
 \+ L-shape joiners currently only have a `2x2` rule.
+
+Because joiners are fabs that partially reach through either side of the room, you may also need to add an extra total depth of 32 units such that the joiner will properly align against the walls on either side.
 
 ## Monkey see, monkey do
 
