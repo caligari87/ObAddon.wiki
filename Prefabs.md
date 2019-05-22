@@ -23,7 +23,7 @@ There are some important caveats and paradigms to understand when building prefa
 
 The goal of Oblige is to procedurally generate maps, which means delegating the creation of rooms and layouts to an algorithm instead of the human doing it. If you wish to alter a map's layout - it is done so via shape grammars (check the Shape Grammars page here for more info) rather than a prefab.
 
-It is better to design a **furniture-sized prefab** that Oblige can build a house from that a **house-sized prefab** that you'd want to force Oblige to spawn.
+It is better to design a **furniture-sized prefab** that Oblige can build a house from than a **house-sized prefab** that you'd want to force Oblige to spawn.
 
 ## Fat shaming
 
