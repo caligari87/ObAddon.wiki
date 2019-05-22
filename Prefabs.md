@@ -11,6 +11,9 @@ While prefabs fulfill a lot of functions for the game, they can be best categori
 * **Diagonal prefabs** are diagonal wall and fence sections. (currently diagonal doors and windows are not supported)
 * **Seed prefabs** are prefabs that occupy especially designated sections of a map, usually CLOSETS, JOINERS. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages can all qualify as seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system.
 
+> A simple joiner fab. Notice the wall where the brown surface turns green - these are markers for the joiner to use which textures from either side of the room.
+![](https://i.imgur.com/4cFRX3F.png)
+
 * **Point prefabs** are various fabs that are placed directly on the floor, such as crates, pillars, and other 
 freestanding decorative objects along with important points such as item/key pedestals, including start and exit fabs if a closet doesn't exist for a seed fab to spawn in place of. Point prefabs often have different sizes, and Oblige will attempt to place them wherever it fits based on a provided size based on the Chunk is to be placed in.
 
