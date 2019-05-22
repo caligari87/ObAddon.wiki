@@ -10,7 +10,7 @@ While prefabs fulfill a lot of functions for the game, they can be best categori
 * **Edge prefabs** are wall and fence sections as well as doors, windows and archways on certain occasions.
 
 > One of the vanilla door fabs that also happens to be an edge fab. It's a pretty cool arch that doesn't afraid of any room.
->[](https://i.imgur.com/fbV48rr.png)
+![](https://i.imgur.com/fbV48rr.png)
 
 * **Diagonal prefabs** are diagonal wall and fence sections. (currently diagonal doors and windows are not supported)
 * **Seed prefabs** are prefabs that occupy especially designated sections of a map, usually CLOSETS, JOINERS. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages can all qualify as seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system.
