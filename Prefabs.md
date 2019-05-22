@@ -31,7 +31,7 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 * For edge prefabs. If you are just making walls, make it 16-units y, 128-units x. Special edges such as doors and windows can be longer than 128-units x. Edge prefabs can be of any height. Edge fabs taller than the room currently being rendered are disqualified from appearing in that room.
 
-* For point prefabs. Point prefabs are placed on empty square chunks that Oblige identifies for use. Chunks are used for multiple important procedures such as the placement of items and traps but for the concerns of making prefabs, chunks also define the point where a point prefab can be placed. Larger fabs will basically require more space to appear and sufficiently large fabs may never appear at all by virtue of its size. It is preferable to create fabs within a *256-unit radius*. Most decor fabs in ObAddon average around 64-128 units in radius.
+* For point prefabs. Oblige subdivides rooms into square called Chunks. Chunks are used for multiple important procedures such as the placement of items and traps but for the concerns of making prefabs, chunks also define a spot where a point prefab can be placed. Larger fabs will basically require more space to appear and sufficiently large fabs may never appear at all by virtue of its size. It is preferable to create fabs within a *256-unit radius*. Most decor fabs in ObAddon average around 64-128 units in radius.
 
 * For seed prefabs. Seed prefabs are placed on especially marked spots of a map, particularly closets and joiners. Closets can contain item closets, monster cages, start closets, exit closets, or sometimes simply just have a decorative seed fab in place. Joiners are prefabs that connect one room to the other.
 
