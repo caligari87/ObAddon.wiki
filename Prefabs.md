@@ -57,6 +57,10 @@ There are special additional sizes but only for Urban Streets mode, due to how O
 
 \+ L-shape joiners currently only have a `2x2` rule.
 
+## Monkey see, monkey do
+
+The best way to create easily usable fabs for Oblige is to follow what already exists. By extracting the ObAddon package, you can explore how existing fabs are built in the `games/doom/fabs` directory. It is better to decide what fab to do based on how you want it to appear in the map, before simply just building a fab at random.
+
 # What's in Your WAD
 
 A typical prefab WAD can contain multiple prefabs, spread over different MAPs. It is probably preferable to separate prefabs into different WAD's entirely to make it easier to add, remove, and modify what already exists.
