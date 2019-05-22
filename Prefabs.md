@@ -35,7 +35,7 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 * For seed prefabs. Seed prefabs are placed on especially marked spots of a map, particularly closets and joiners. Closets can contain item closets, monster cages, start closets, exit closets, or sometimes simply just have a decorative seed fab in place. Joiners are prefabs that connect one room to the other.
 
-  * *As of the current shape rules, *the following are the current available sizes for closet fabs* (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
+  * As of the current shape rules, **the following are the current available sizes for closet fabs** (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
 
 `2x1, 2x2, 2x3,`
 
@@ -47,7 +47,7 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 `6x1, 8x1,`
 
-  * *The following are the current available sizes for joiners:*+
+  * **The following are the current available sizes for joiners:**+
 
 `2x1, 2x2, 2x3,`
 
