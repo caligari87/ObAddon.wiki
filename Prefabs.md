@@ -27,7 +27,7 @@ It is better to design a **furniture-sized prefab** that Oblige can build a hous
 
 ## Fat shaming
 
-The size of prefabs greatly matters. Going with the above notion of designing components rather than whole structures Oblige can use, prefabs are limited by their size as, of course, rooms receive the priority before what prefabs in them are decided and placed. Creating overlay huge fabs means there must be enough incidental space and probability for such a huge fab to spawn in the map. The following is an overall size guide:
+The size of prefabs greatly matters. Going with the above notion of designing components rather than whole structures Oblige can use, prefabs are limited by their size as, of course, rooms receive the priority before what prefabs in them are decided and placed. **Creating overlay huge fabs means there must be enough incidental space and probability for such a huge fab to spawn in the map.** The following is an overall size guide:
 
 * For edge prefabs. If you are just making walls, make it 16-units y, 128-units x. Special edges such as doors and windows can be longer than 128-units x. Edge prefabs can be of any height. Edge fabs taller than the room currently being rendered are disqualified from appearing in that room.
 
