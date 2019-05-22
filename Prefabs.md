@@ -10,6 +10,7 @@ While prefabs fulfill a lot of functions for the game, they can be best categori
 * **Edge prefabs** are wall and fence sections as well as doors, windows and archways on certain occasions.
 
 > ![](https://i.imgur.com/fbV48rr.png)
+
 One of the vanilla door fabs that also happens to be an edge fab. It's a pretty cool arch that doesn't afraid of any room. Notice the small part of the arch where the brown surface turns green - these are markers for the fab to use which textures from either side of the room.
 
 * **Diagonal prefabs** are diagonal wall and fence sections. (currently diagonal doors and windows are not supported)
