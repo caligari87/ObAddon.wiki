@@ -76,7 +76,7 @@ There are special additional sizes but only for Urban Streets mode, due to how O
 
 Because joiners are fabs that partially reach through either side of the room, you may also need to add an extra total depth of 32 units such that the joiner will properly align against the walls on either side.
 
-> Hands down one of the best fabs in all of ObAddon, this key-containing toilet fab exactly fits a 2x3 seed closet, and therefore can occupy any larger closet space, such as a 3x2 spot. It actually can extend further back up the y-axis by at least 16 units because of the wall thickness the fab extrudes from.
+> Hands down one of the best fabs in all of ObAddon, this key-containing toilet fab exactly fits a 2x3 seed closet. If it were smaller, such as having a 2x2 size, it would have the opportunity to occupy more footprint sizes as Oblige allows generating smaller seed fabs into larger spaces and fitting/stretching them afterwards. The fab itself actually can extend further back up the y-axis by at least 16 units because of the wall thickness the fab extrudes from.
 
 ![](https://i.imgur.com/7178XLq.png)
 
