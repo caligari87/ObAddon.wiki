@@ -9,9 +9,9 @@ Oblige performs CSG (binary operations), to additively combine prefabs into a ge
 While prefabs fulfill a lot of functions for the game, they can be best categorized by `where` they are positioned.
 * **Edge prefabs** are wall and fence sections as well as doors, windows and archways on certain occasions.
 
-> ![](https://i.imgur.com/fbV48rr.png)
+> One of the vanilla door fabs that also happens to be an edge fab. It's a pretty cool arch that doesn't afraid of any room. Notice the small part of the arch where the brown surface turns green - these are markers for the fab to use which textures from either side of the room.
 
-One of the vanilla door fabs that also happens to be an edge fab. It's a pretty cool arch that doesn't afraid of any room. Notice the small part of the arch where the brown surface turns green - these are markers for the fab to use which textures from either side of the room.
+![](https://i.imgur.com/fbV48rr.png)
 
 * **Diagonal prefabs** are diagonal wall and fence sections. (currently diagonal doors and windows are not supported)
 * **Seed prefabs** are prefabs that occupy especially designated sections of a map, usually CLOSETS, JOINERS. Things such as lifts, stairs, doors (switch-locked and key-locked or otherwise), traps, and cages can all qualify as seed prefabs. Seed prefabs heavily rely on Oblige's shape grammar system.
