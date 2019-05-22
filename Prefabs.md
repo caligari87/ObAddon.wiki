@@ -19,7 +19,7 @@ freestanding decorative objects along with important points such as item/key ped
 
 There are some important caveats and paradigms to understand when building prefabs for Oblige. Before you start building the mansion of your dreams and expect to appear inside Oblige, you'll want to know the following:
 
-## Rely on procedural generation.
+## Rely on procedural generation
 
 The goal of Oblige is to procedurally generate maps, which means delegating the creation of rooms and layouts to an algorithm instead of the human doing it. If you wish to alter a map's layout - it is done so via shape grammars (check the Shape Grammars page here for more info) rather than a prefab.
 
@@ -35,7 +35,7 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 * For seed prefabs. Seed prefabs are placed on especially marked spots of a map, particularly closets and joiners. Closets can contain item closets, monster cages, start closets, exit closets, or sometimes simply just have a decorative seed fab in place. Joiners are prefabs that connect one room to the other.
 
-** *As of the current shape rules, *the following are the current available sizes for closet fabs* (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
+* * *As of the current shape rules, *the following are the current available sizes for closet fabs* (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
 
 `2x1, 2x2, 2x3,`
 
@@ -43,11 +43,11 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 `4x2,`
 
-** There are special additional sizes but only for Urban Streets mode, due to how ObAddon uses closets to build many of the building facades:
+* * There are special additional sizes but only for Urban Streets mode, due to how ObAddon uses closets to build many of the building facades:
 
 `6x1, 8x1,`
 
-** *The following are the current available sizes for joiners:*+
+* * *The following are the current available sizes for joiners:*+
 
 `2x1, 2x2, 2x3,`
 
