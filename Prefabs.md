@@ -54,6 +54,8 @@ The size of prefabs greatly matters. Going with the above notion of designing co
 
 As of the current shape rules, **the following are the current available sizes for closet fabs** (as per the current ObAddon shape rules and in seeds [a seed being a single 128x128 unit grid space])
 
+`1x1`
+
 `2x1, 2x2, 2x3,`
 
 `3x1, 3x2,`
@@ -65,6 +67,8 @@ There are special additional sizes but only for Urban Streets mode, due to how O
 `6x1, 8x1,`
 
 **The following are the current available sizes for joiners:**+
+
+`1x1`
 
 `2x1, 2x2, 2x3,`
 
@@ -147,7 +151,7 @@ PREFABS.<name_of_prefab> =
 * **height** - specifies the minimum height of the room this object can spawn in.
 * **size** - **required for point prefabs** - this determines the size of your point prefab's bounding box from the point of origin. A smaller prefab will find itself easier to spawn than a larger one as large spaces are less common. Most decorative point prefabs such as crates are use 64-units of size.
 * **item_kind** - if this prefab has a thing of type 8166, item_kind can be used to limit the sort of item that spawns in place of thing 8166 i.e. a **key**.
-* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch elsewhere.
+* **key** - **used for key-locked door seed prefabs.** Determines which kind of key this door opens against. Options are `"k_red"`, `"k_blue"`, `"k_yellow"`, `"k_ALL"`, `"sw_metal"`, `"barred"`. k_ALL means this door only opens when all three level keys/skulls are in your inventory. Barred means this door is to be locked by a switch in the same room while sw_metal is to be locked by a switch elsewhere.
 * **door_action** 
 * **bound_z1** - the lower bound (in z-axis) of this object's bounding box.
 * **bound_z2** - the upper bound (in z-axis) of this object's bounding box. 
@@ -159,7 +163,7 @@ PREFABS.<name_of_prefab> =
   * **{ r1,r2, ... }** - this allows you to specify a specific range around the center of your prefab to be stretched. e.g. `{ 48,56 }`. For example, it would make sense for only the stem of your pillar to stretch, rather than the crown or the base with it. You can have define multiple ranges within the grouping. For example `{ 24,32 , 64,72 }` means the stretching happens between those pairs i.e. useful if you have a double door fab and want the doors themselves to stretch, but not the pillars in between and so on.
 * **sink_mode** - only option is `"never"` or simply not declared. This ensures this fab will not spawn in 'sink' areas which are the little sunken sectors Oblige makes such as with liquids on walkable floors or just fancy trims. On ObAddon, roads in Streets Mode are considered sinks. Because of the way sinks are rendered on the CSG side, insufficiently tall fabs will often look broken when rendered over floor sinks, or reach too high into a ceiling sink.
 * **solid_ents** - `true or` `false`. Specifies whether things inside this prefab should have collision or not. You'll want candelabras to block your path, but probably not corpses.
-* **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos. As of the current Oblige/ObAddon build, only importants (key-containers, starts, exits) seem to spawn when **open_to_sky** is declared.
+* **open_to_sky** - `true` or `false`. Seed prefabs with this property will spawn not being inset into a solid stucture such as the items and exit gazebos.
 ### ObAddon-specific fields
 * **on_liquids** - accepts `"never"` or `"always"`. Mostly only for edge fabs, this will cause fabs not to spawn or be limited to spawning over liquid seeds.
 * **on_scenics** - accepts `"never"`. Mostly only for edge fabs, this will cause edge fabs not to spawn in scenic areas. Fake doors over a sheer cliff? That's just too fake.
@@ -178,6 +182,7 @@ PREFABS.<name_of_prefab> =
 * **tag_[id]** - this is used in Oblige's quest generation (locked/switched doors). Options are ?switch_tag or ?door_tag.
   * ?switch_tag - linedef with tag [id] is treated as a switch for quest generation. This switch will open some other locked door in the level. This linedef should use reserved special 888.
   * ?door_tag - sector with tag [id] is treated as a door for quest generation.
+  * ?out_tag and ?in_tag - used for teleporters
 
 **Special fields** can also receive a LUA table whereas you can specify multiple options and respective probabilities. For example:
 ```LUA
@@ -233,11 +238,12 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 
 ### Caged Monsters
 
-* **8122** - spot for a cage monster with a radius of (I don't think any basic doom critter fits here)
-* **8123** - same as above, but for monsters below a maximum radius of 32 (lost soul)
-* **8124** - same as above, but for monsters below a maximum radius of 48 (imps, former humans, revenants, hell knights, etc.)
-* **8126** - same as above, but for monsters below a maximum radius of 64 (pinkies, spectres)
-* **8126** - same as above, but for monsters below a maximum radius of 128 (like a mancubus or cyberdemon)
+* **8122** - spot for a cage monster with a radius of 20 or less(Imps, Zombies, Revenants, Lost Souls, Archviles)
+* **8123** - same as above, but for monsters below a maximum radius of 32 or less(Pinkies, Cacodemons, Hell Knights, Barons, Pain Elementals)
+* **8124** - same as above, but for monsters below a maximum radius of 48 or less(Mancubi, Cyberdemons)
+* **8126** - same as above, but for monsters below a maximum radius of 64 or less(Arachnotrons)
+* **8126** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
+Note: Bigger spots can be used by one or several smaller monsters than defined size but their position is going to be randomized within the spot
 
 ### Closet/Trap Monsters
 
