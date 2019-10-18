@@ -242,7 +242,7 @@ In this scenario, Basic_door_with_different_texture copies all the properties of
 * **8123** - same as above, but for monsters below a maximum radius of 32 or less(Pinkies, Cacodemons, Hell Knights, Barons, Pain Elementals)
 * **8124** - same as above, but for monsters below a maximum radius of 48 or less(Mancubi, Cyberdemons)
 * **8126** - same as above, but for monsters below a maximum radius of 64 or less(Arachnotrons)
-* **8126** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
+* **8128** - same as above, but for monsters below a maximum radius of 128 or less (Masterminds)
 Note: Bigger spots can be used by one or several smaller monsters than defined size but their position is going to be randomized within the spot
 
 ### Closet/Trap Monsters
