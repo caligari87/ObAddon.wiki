@@ -267,4 +267,13 @@ Oblige's CSG seems to explode violently if verts are in coordinates smaller than
 ## Error Reporting
 Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, vanilla Oblige does not report which exact prefabs are the problems. More detailed error reporting is part of ObAddon's features, particularly with the Debug LOG Control.
 
+## Size Glossary
+Reported official maximum size a fab can be and still generate reliably.
+
+Point fabs:
+
+Decor : 256 x 256
+Switch: 96 x 96
+Teleporter: 104 x 104
+
 Also see: [OBLIGE Glossary](http://oblige.sourceforge.net/doc_glossary.html)
