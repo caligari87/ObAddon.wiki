@@ -272,8 +272,8 @@ Reported official maximum size a fab can be and still generate reliably.
 
 Point fabs:
 
-Decor : 256 x 256
-Switch: 96 x 96
-Teleporter: 104 x 104
+* Decor : 256 x 256
+* Switch: 96 x 96
+* Teleporter: 104 x 104
 
 Also see: [OBLIGE Glossary](http://oblige.sourceforge.net/doc_glossary.html)
