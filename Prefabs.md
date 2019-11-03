@@ -262,7 +262,9 @@ Oblige ignores wall texture pegging set in the WAD. For specific cases such as l
 Edge prefabs deeper (longer in y-axis) than 16-units will NOT actually sink into walls, but press out against them. If you want a wall that occupies space behind it, you may want to create a U-shaped seed prefab instead. Beware that if you are also intending to make thicker walls, these walls will eventually interrupt other level geometry such as stairs - make them thick enough, you might as well prevent the player from passing through this area.
 
 ## Vertex Density
-Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with.
+Oblige's CSG seems to explode violently if verts are in coordinates smaller than 4x4 grid spaces. Beware! 4x4 grid space is the smallest safest you can work with. 
+
+Multiples notes from Demiosis discoveries concerning CSG Issues: EVEN when working on a 4x4 grid and placing the lines points properly on it, CSG errors can still happen, its really the combination of the grid AND proper line length, if you do not have both it will most likely generate CSG errors. To alleviate this one can cut his fabs into multiples pieces reducing the chances CSG act up! Finally, angles smaller than 45 degree do not sit well with the generator and tend to mess things up.
 
 ## Error Reporting
 Oblige will sometimes be unable to peruse a prefab due to author error i.e. it tries to fit an object into a certain spot, but the actual physical object is much larger than the spot. Unfortunately, vanilla Oblige does not report which exact prefabs are the problems. More detailed error reporting is part of ObAddon's features, particularly with the Debug LOG Control.
